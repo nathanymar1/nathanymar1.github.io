@@ -3,13 +3,689 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="index.css" />
-    <title>Contact Information</title>
+    <title>Nathan Mar | Robotics, ML &amp; Biomedical Engineering</title>
+    <meta
+      name="description"
+      content="Portfolio of Nathan Mar: robotics, machine learning, and biomedical engineering."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --card: #ffffff;
+        --ink: #16181d;
+        --muted: #5d6470;
+        --line: #e2e0d9;
+        --accent: #1f6f8b;
+        --accent-soft: #e3eff3;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        --sans: "IBM Plex Sans", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 17px;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Nav */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(246, 245, 241, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 56px;
+      }
+      nav .brand {
+        font-family: var(--mono);
+        font-weight: 500;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 22px;
+      }
+      nav ul a {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      nav ul a:hover {
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      /* Hero */
+      header.hero {
+        padding: 88px 0 64px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 6vw, 60px);
+        line-height: 1.05;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .hero p.lede {
+        margin-top: 20px;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+      .links {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        font-family: var(--mono);
+        font-size: 14px;
+        padding: 9px 16px;
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        color: var(--ink);
+      }
+      .btn:hover {
+        background: var(--ink);
+        color: var(--bg);
+        text-decoration: none;
+      }
+      .btn.primary {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .btn.primary:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* Sections */
+      section {
+        padding: 56px 0;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      /* Project cards */
+      .project {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 28px;
+        margin-bottom: 24px;
+      }
+      .media {
+        aspect-ratio: 4 / 3;
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--accent-soft);
+        position: relative;
+      }
+      .media img,
+      .media video,
+      .media iframe {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: 0;
+      }
+      .media .placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent);
+        text-align: center;
+        padding: 16px;
+        border: 1.5px dashed #9cc3d1;
+        border-radius: 6px;
+      }
+      .project h3 {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .project .context {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0 14px;
+      }
+      .project ul {
+        padding-left: 18px;
+        color: #2c3038;
+      }
+      .project li {
+        margin-bottom: 8px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 16px;
+      }
+      .tag {
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 3px 9px;
+        border-radius: 4px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .project .proj-links {
+        margin-top: 16px;
+        font-family: var(--mono);
+        font-size: 14px;
+        display: flex;
+        gap: 16px;
+      }
+
+      /* Experience */
+      .job {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 24px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .job:last-child {
+        border-bottom: none;
+      }
+      .job .when {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+        padding-top: 3px;
+      }
+      .job h3 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .job .role {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      .job ul {
+        padding-left: 18px;
+        color: #2c3038;
+      }
+      .job li {
+        margin-bottom: 4px;
+      }
+
+      /* Education / skills */
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 22px;
+      }
+      .box h3 {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .box .sub {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+        margin: 4px 0 8px;
+      }
+      .box p {
+        font-size: 15px;
+        color: #2c3038;
+      }
+      .skills dt {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent);
+        margin-top: 14px;
+      }
+      .skills dt:first-child {
+        margin-top: 0;
+      }
+      .skills dd {
+        font-size: 15px;
+        color: #2c3038;
+      }
+
+      .pub {
+        font-size: 15px;
+        color: #2c3038;
+        max-width: 760px;
+      }
+
+      footer {
+        padding: 40px 0 64px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 760px) {
+        .project {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .job {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        nav ul {
+          gap: 14px;
+        }
+        nav ul li.hide-sm {
+          display: none;
+        }
+        header.hero {
+          padding: 56px 0 44px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1>Contact Info:</h1>
-    <p>Nathan Mar</p>
-    <p>Major: MS Computer Science</p>
-    <a href="mailto:n1mar@ucsd.edu">Email: n1mar@ucsd.edu</a>
+    <nav>
+      <div class="wrap">
+        <a class="brand" href="#">Nathan Mar</a>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li class="hide-sm"><a href="#about">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Robotics · ML · Biomedical Engineering</div>
+        <h1>Nathan Mar</h1>
+        <p class="lede">
+          M.S. Computer Science student at UC San Diego with a B.S. in
+          Biomedical Engineering. I've designed manufacturing fixtures, run
+          research pipelines for developmental biology, and built an autonomous
+          rover and a computer vision classifier.
+        </p>
+        <div class="links">
+          <a class="btn primary" href="mailto:nathanmar650@gmail.com">Email</a>
+          <a
+            class="btn"
+            href="https://github.com/nathanymar1"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="btn"
+            href="https://www.linkedin.com/in/nathan-mar/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Selected work</h2>
+
+        <!-- PROJECT: Autonomous Rover -->
+        <article class="project">
+          <div class="media">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/AhkAHtGIa7I"
+              title="Autonomous rover demo"
+              loading="lazy"
+              allow="
+                accelerometer;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+          <div>
+            <h3>Autonomous Rover</h3>
+            <div class="context">UCSD · Intro to Robotics</div>
+            <ul>
+              <li>
+                Integrated camera-based YOLO detections as landmarks into a
+                closed-loop ROS2 localization and control stack on a physical
+                rover.
+              </li>
+              <li>
+                Implemented EKF-based SLAM and probabilistic roadmap (PRM) path
+                planning for autonomous navigation.
+              </li>
+              <li>
+                Wrote and debugged the control software on hardware, not just in
+                simulation.
+              </li>
+            </ul>
+            <div class="tags">
+              <span class="tag">ROS2</span><span class="tag">Python</span
+              ><span class="tag">YOLO</span> <span class="tag">EKF SLAM</span
+              ><span class="tag">PRM</span>
+            </div>
+            <div class="proj-links">
+              <a
+                href="https://youtu.be/AhkAHtGIa7I"
+                target="_blank"
+                rel="noopener"
+                >Video →</a
+              >
+              <!-- <a href="#">Code →</a> -->
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT: Motion Blur Classifier -->
+        <article class="project">
+          <div class="media">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/O8ryFLHFX3k"
+              title="Motion blur classifier demo"
+              loading="lazy"
+              allow="
+                accelerometer;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+          <div>
+            <h3>Motion Blur Image Classifier</h3>
+            <div class="context">Personal project · ML + full stack</div>
+            <ul>
+              <li>Trained a PyTorch CNN to detect motion-blurred images.</li>
+              <li>
+                Deployed it as a Python FastAPI inference service on AWS EC2.
+              </li>
+              <li>
+                Built a TypeScript/Express API for S3 image uploads and a React
+                frontend hosted on S3.
+              </li>
+            </ul>
+            <div class="tags">
+              <span class="tag">PyTorch</span><span class="tag">FastAPI</span
+              ><span class="tag">AWS EC2 / S3</span>
+              <span class="tag">TypeScript</span><span class="tag">React</span>
+            </div>
+            <div class="proj-links">
+              <a
+                href="https://youtu.be/O8ryFLHFX3k"
+                target="_blank"
+                rel="noopener"
+                >Video →</a
+              >
+              <!-- <a href="#">Code →</a> -->
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT: Research pipelines -->
+        <article class="project">
+          <div class="media">
+            <img
+              src="images/leiden_umap.png"
+              alt="Single-cell clustering UMAP"
+              onerror="this.remove()"
+            />
+            <div class="placeholder">add images/leiden_umap.png</div>
+          </div>
+          <div>
+            <h3>Genomics Analysis Pipelines</h3>
+            <div class="context">
+              Ken Cho Lab, UC Irvine · Developmental biology
+            </div>
+            <ul>
+              <li>
+                Automated Bash pipelines on a Linux HPC cluster for ChIP-seq
+                processing, peak calling, and heatmap generation. This analysis
+                contributed to a co-authored paper in
+                <em>Development</em> (2026).
+              </li>
+              <li>
+                Separately built a Python/Scanpy workflow using PCA and Leiden
+                clustering to identify cell populations in scRNA-seq data.
+              </li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Bash</span><span class="tag">HPC</span
+              ><span class="tag">ChIP-seq</span> <span class="tag">Python</span
+              ><span class="tag">Scanpy</span><span class="tag">scRNA-seq</span>
+            </div>
+            <div class="proj-links">
+              <a
+                href="https://doi.org/10.1242/dev.206168"
+                target="_blank"
+                rel="noopener"
+                >Paper →</a
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="when">Nov 2026 – Present</div>
+          <div>
+            <h3>Autonomous Racing Tech, UC San Diego</h3>
+            <div class="role">Sensor Fusion &amp; ML Team</div>
+            <ul>
+              <li>
+                Joined the perception subteam to evaluate transformer-based
+                detectors (RT-DETR, RF-DETR) against a YOLO baseline.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when">Apr 2025 – Oct 2025</div>
+          <div>
+            <h3>Heartflow</h3>
+            <div class="role">Case Analyst</div>
+            <ul>
+              <li>
+                Reviewed 600+ coronary CT scans, validating 3D vessel
+                reconstructions and correcting segmentation errors.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when">Jan 2022 – Oct 2025</div>
+          <div>
+            <h3>Ken Cho Lab, UC Irvine</h3>
+            <div class="role">Undergraduate Research Assistant</div>
+            <ul>
+              <li>
+                Built ChIP-seq peak-calling pipelines (co-authored paper in
+                <em>Development</em>) and a separate single-cell RNA-seq
+                analysis workflow.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when">Jun 2023 – Dec 2023</div>
+          <div>
+            <h3>Alcon</h3>
+            <div class="role">Manufacturing Engineering Co-op</div>
+            <ul>
+              <li>
+                Designed SolidWorks fixtures that doubled production capacity.
+                Resolved material non-conformances and updated SOPs.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>Background</h2>
+        <div class="grid2">
+          <div>
+            <div class="box" style="margin-bottom: 16px">
+              <h3>UC San Diego</h3>
+              <div class="sub">M.S. Computer Science · Dec 2027</div>
+              <p>
+                Algorithm Design, Intro to Robotics, Computer Vision Seminar,
+                Statistical NLP
+              </p>
+            </div>
+            <div class="box" style="margin-bottom: 16px">
+              <h3>Stanford CGOE</h3>
+              <div class="sub">Non-degree option · Jun 2026</div>
+              <p>
+                Computer Organization &amp; Systems (C/C++), Operating Systems
+                Principles, Probability for CS
+              </p>
+            </div>
+            <div class="box">
+              <h3>UC Irvine</h3>
+              <div class="sub">B.S. Biomedical Engineering · Jun 2024</div>
+              <p>
+                Magna Cum Laude, GPA 3.93 · Regents' and Dean's Scholar · Minor
+                in Information &amp; Computer Sciences
+              </p>
+            </div>
+          </div>
+          <div class="box">
+            <dl class="skills">
+              <dt>Languages</dt>
+              <dd>Python, C/C++, TypeScript, JavaScript, Bash, SQL</dd>
+              <dt>Robotics &amp; ML</dt>
+              <dd>ROS2, PyTorch, YOLO, SLAM / EKF, path planning</dd>
+              <dt>Software &amp; Cloud</dt>
+              <dd>
+                FastAPI, React, Node.js, Express, PostgreSQL, AWS, Linux, Git
+              </dd>
+              <dt>Hardware &amp; Fabrication</dt>
+              <dd>SolidWorks, 3D printing</dd>
+            </dl>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 48px">Publication</h2>
+        <p class="pub">
+          Cho J.S., Hendrickson C.L., <strong>Mar N.</strong>, Blitz I.L., Fish
+          M., Wang W., Cho K.W.Y. Maternal Foxh1 loss reduces locus-specific
+          H3K27me3 and disrupts lineage segregation.
+          <em>Development</em> 153(22): dev206168, 2026.
+          <a
+            href="https://doi.org/10.1242/dev.206168"
+            target="_blank"
+            rel="noopener"
+            >doi:10.1242/dev.206168</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="wrap">
+        <p>
+          <a href="mailto:nathanmar650@gmail.com">nathanmar650@gmail.com</a> ·
+          <a
+            href="https://github.com/nathanymar1"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          ·
+          <a
+            href="https://www.linkedin.com/in/nathan-mar/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
